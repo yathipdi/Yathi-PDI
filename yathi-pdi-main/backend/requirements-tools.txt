@@ -1,0 +1,2 @@
+pip-tools==7.7.0
+pyinstaller==6.11.1

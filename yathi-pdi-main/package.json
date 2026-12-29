@@ -1,0 +1,77 @@
+{
+  "name": "yathi-pumps-pdi-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yathi Pumps PDI Automation System desktop application",
+  "main": "electron/main.js",
+  "scripts": {
+    "desktop": "electron .",
+    "electron:dev": "electron .",
+    "setup:desktop": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\setup-desktop.ps1",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\build-backend.ps1",
+    "build:installer": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\build-installer.ps1",
+    "clean:build": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\clean-build.ps1",
+    "dist": "npm run build:frontend && npm run build:backend && electron-builder --win nsis --x64",
+    "dist:win": "npm run dist"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.yathipumps.pdi",
+    "productName": "Yathi Pumps PDI",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/test/**",
+      "!**/tests/**",
+      "!**/.venv/**",
+      "!**/__pycache__/**"
+    ],
+    "extraResources": [
+      {
+        "from": "release/backend",
+        "to": "backend",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "compression": "normal",
+    "npmRebuild": false,
+    "artifactName": "YathiPDI-Setup.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "verifyUpdateCodeSignature": false,
+      "signAndEditExecutable": false,
+      "forceCodeSigning": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Yathi Pumps PDI",
+      "uninstallDisplayName": "Yathi Pumps PDI",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
